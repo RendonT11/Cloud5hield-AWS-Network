@@ -142,6 +142,30 @@ View the [Terraform configuration](terraform/).
 6. [Traffic Monitoring](documentation/06-traffic-monitoring.md)
 7. [Security Alerts](documentation/07-security-alerts.md)
 
+## Project Screenshots
+
+### Private Application Server
+
+Successful connection to the private application through
+the public NGINX reverse proxy.
+
+![Private Application](screenshots/Screenshot%202026-12-17%20041315.png)
+
+### Network Monitoring Dashboard
+
+Live visualization of accepted and rejected network traffic,
+targeted TCP ports, and rejected traffic patterns.
+
+![CloudWatch Dashboard](screenshots/cloudwatchdashboard01.webp.png)
+
+![Traffic Analysis](screenshots/cloudwatchdashboard02.webp.png)
+
+### Terraform Validation
+
+Successful infrastructure plan containing 32 resources.
+
+![Terraform Plan](screenshots/terraformplan.png)
+
 ## Limitations
 
 Cloud5hield is an educational lab, not a production environment.
