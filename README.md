@@ -146,7 +146,7 @@ View the [Terraform configuration](terraform/).
 
 ### Private Application Server
 
-![Private Application](Screenshots/Screenshot%202026-12-17%20041315.png)
+![Private Application](Screenshots/Screenshot%202026-12-17%20043036.png)
 
 ### Network Monitoring Dashboard
 
