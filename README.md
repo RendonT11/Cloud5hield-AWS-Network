@@ -146,25 +146,17 @@ View the [Terraform configuration](terraform/).
 
 ### Private Application Server
 
-Successful connection to the private application through
-the public NGINX reverse proxy.
-
-![Private Application](screenshots/Screenshot%202026-12-17%20041315.png)
+![Private Application](Screenshots/Screenshot%202026-12-17%20041315.png)
 
 ### Network Monitoring Dashboard
 
-Live visualization of accepted and rejected network traffic,
-targeted TCP ports, and rejected traffic patterns.
+![CloudWatch Dashboard](Screenshots/cloudwatchdashboard01.webp.png)
 
-![CloudWatch Dashboard](screenshots/cloudwatchdashboard01.webp.png)
-
-![Traffic Analysis](screenshots/cloudwatchdashboard02.webp.png)
+![Traffic Analysis](Screenshots/cloudwatchdashboard02.webp.png)
 
 ### Terraform Validation
 
-Successful infrastructure plan containing 32 resources.
-
-![Terraform Plan](screenshots/terraformplan.png)
+![Terraform Plan](Screenshots/terraformplan.png)D
 
 ## Limitations
 
