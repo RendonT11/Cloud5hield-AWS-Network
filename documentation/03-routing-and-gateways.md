@@ -1,26 +1,45 @@
-# Routing and Internet Gateway
+# Routing and Gateways
 
 ## Objective
-Configure separate routing tables for the public
-and private subnets.
+Configure network routing and internet connectivity
+for the public and private subnets.
 
 ## Internet Gateway
-Created Cloud5hield-IGW and attached it to the VPC.
+- Name: Cloud5hield-IGW
+- Attached to Cloud5hield-VPC
+- Provides direct internet connectivity for
+  properly configured public resources.
+
+## NAT Gateway
+- Name: Cloud5hield-NAT
+- Availability Mode: Zonal
+- Subnet: Cloud5hield-Public
+- Connectivity Type: Public
+- Elastic IP: Allocated
+
+The NAT gateway allows private servers to initiate
+internet connections without accepting unsolicited
+inbound internet connections.
 
 ## Public Route Table
 
 | Destination | Target |
 |---|---|
 | 10.0.0.0/16 | Local |
-| 0.0.0.0/0 | Internet Gateway |
+| 0.0.0.0/0 | Cloud5hield-IGW |
 
 ## Private Route Table
 
 | Destination | Target |
 |---|---|
 | 10.0.0.0/16 | Local |
+| 0.0.0.0/0 | Cloud5hield-NAT |
 
 ## Results
-The public subnet has a route to the internet,
-while the private subnet remains isolated from
-direct internet access.
+Both subnets have separate route tables.
+The public subnet has a direct internet route 
+while the private subnet routes external traffic
+through the NAT gateway.
+
+Connectivity testing will be performed after
+deploying the EC2 instances.
