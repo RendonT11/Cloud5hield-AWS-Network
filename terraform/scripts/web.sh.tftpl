@@ -1,0 +1,36 @@
+#!/bin/bash
+set -e
+
+dnf install -y nginx
+
+cat > /usr/share/nginx/html/index.html <<'HTML'
+<h1>Cloud5hield</h1>
+<p>Secure AWS Cloud Infrastructure</p>
+<p>Public Web Server: Online</p>
+HTML
+
+cat > /etc/nginx/nginx.conf <<'NGINX'
+worker_processes auto;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include /etc/nginx/mime.types;
+
+    server {
+        listen 80 default_server;
+        server_name _;
+        root /usr/share/nginx/html;
+        index index.html;
+
+        location /app/ {
+            proxy_pass http://${app_ip}:8080/;
+        }
+    }
+}
+NGINX
+
+nginx -t
+systemctl enable --now nginx
