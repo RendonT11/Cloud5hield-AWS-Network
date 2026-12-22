@@ -1,27 +1,30 @@
-# Cloud5hield | AWS Network Security Infrastructure
+# Cloud5hield | AWS Security and Network Intelligence
 
-A hands-on cloud networking and security project designed to
-simulate a two-tier application environment using Amazon Web
-Services (AWS).
+Cloud5hield is a cloud networking and cybersecurity project that
+combines secure AWS infrastructure, network monitoring, machine
+learning, AI security analysis, and local network device discovery.
 
-Cloud5hield demonstrates network segmentation, secure server
-access, traffic monitoring, automated security notifications,
+The project demonstrates practical skills in cloud computing,
+network engineering, cybersecurity, software development,
 and infrastructure as code.
 
-## Architecture
+## AWS Architecture
 
 ```mermaid
 flowchart TD
     Client[Trusted Web Client]
     Internet[Internet]
-    subgraph VPC["Cloud5hield VPC - 10.0.0.0/16"]
+
+    subgraph VPC["Cloud5hield VPC | 10.0.0.0/16"]
         IGW[Internet Gateway]
-        subgraph Public["Public Subnet - 10.0.1.0/24"]
-            Web[EC2 Web Server - NGINX]
-            NAT[NAT Gateway]
+
+        subgraph Public["Public Subnet | 10.0.1.0/24"]
+            Web[EC2 Web Server | NGINX]
+            NAT[Optional NAT Gateway]
         end
-        subgraph Private["Private Subnet - 10.0.2.0/24"]
-            App[EC2 Application Server - Python]
+
+        subgraph Private["Private Subnet | 10.0.2.0/24"]
+            App[EC2 Application Server | Python]
         end
 
         IGW --> Web
@@ -35,31 +38,36 @@ flowchart TD
     Web -.-> Logs[VPC Flow Logs]
     App -.-> Logs
     Logs --> CW[Amazon CloudWatch]
-    CW --> Dashboard[Monitoring Dashboard]
+    CW --> Dashboard[CloudWatch Dashboard]
     CW --> Alarm[Traffic Alarm]
     Alarm --> SNS[Amazon SNS]
     SNS --> Email[Email Notification]
+    CW --> Analyzer[Python Traffic Analyzer]
+    Analyzer --> ML[Isolation Forest]
+    Analyzer --> AI[Local Qwen3 Security Analyst]
+    ML --> Live[Cloud5hield Dashboard]
+    AI --> Live
 ```
 
 ## Technologies
 
-- Amazon Web Services
-- Amazon VPC
-- Amazon EC2
-- AWS IAM
-- AWS Systems Manager
-- Amazon CloudWatch
-- Amazon SNS
-- Terraform
-- Linux
-- NGINX
-- Python
-- Git and GitHub
+| Category | Technologies |
+| --- | --- |
+| Cloud | AWS, EC2, VPC, IAM |
+| Networking | Subnets, routing, NAT, security groups |
+| Monitoring | CloudWatch, VPC Flow Logs, SNS |
+| Infrastructure | Terraform |
+| Backend | Python, Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Machine Learning | Scikit-learn, Isolation Forest |
+| Artificial Intelligence | Ollama, Qwen3 8B |
+| Operating Systems | Linux, Windows, PowerShell |
+| Version Control | Git, GitHub |
 
 ## Network Configuration
 
 | Component | Configuration |
-|---|---|
+| --- | --- |
 | AWS Region | us-east-2 |
 | VPC | 10.0.0.0/16 |
 | Public Subnet | 10.0.1.0/24 |
@@ -71,44 +79,119 @@ flowchart TD
 
 ## Security Implementation
 
-- Restricted public HTTP access to a trusted IPv4 address.
-- Isolated the application server in a private subnet.
-- Allowed application traffic only from the web server security group.
-- Blocked inbound SSH access.
-- Configured a private subnet network ACL.
-- Enabled encrypted EC2 storage and IMDSv2.
-- Used IAM roles for AWS Systems Manager access.
-- Monitored accepted and rejected traffic with VPC Flow Logs.
+1. Restricted public HTTP access to a trusted IPv4 address.
+2. Isolated the application server in a private subnet.
+3. Restricted application traffic to the web server security group.
+4. Blocked inbound SSH access.
+5. Configured a private subnet network ACL.
+6. Enabled encrypted EC2 storage and IMDSv2.
+7. Used IAM roles for AWS Systems Manager access.
+8. Enabled network traffic logging with VPC Flow Logs.
+
+## Network Monitoring
+
+Implemented a CloudWatch dashboard containing four visualizations:
+
+1. Accepted and rejected traffic.
+2. Most frequently rejected TCP destination ports.
+3. Top rejected source IP addresses.
+4. Rejected traffic over time.
+
+An initial monitoring query recorded 493 accepted and
+115 rejected flow records.
+
+Amazon SNS was configured to send email notifications
+when the rejected traffic threshold was reached.
+
+## Python Traffic Analyzer
+
+Developed a Python application that retrieves AWS network
+logs and analyzes traffic activity.
+
+### Sample Analysis Results
+
+| Metric | Result |
+| --- | ---: |
+| Retrieved records | 10,000 |
+| Accepted records | 6,626 |
+| Rejected records | 1,780 |
+| Skipped records | 1,594 |
+| Anomalous time windows | 5 |
+
+These results represent a historical traffic analysis sample.
+Rejected traffic and statistical anomalies do not necessarily
+indicate cyberattacks.
+
+## Machine Learning Detection
+
+Implemented an Isolation Forest model using Scikit-learn
+to identify unusual patterns in network activity.
+
+The model analyzes traffic volume, rejection rates,
+destination ports, and traffic sources.
+
+## Local AI Security Analyst
+
+Integrated Qwen3 8B through Ollama to interpret network
+findings and generate readable security reports.
+
+AI reports help identify activity that requires further
+investigation and recommend additional security checks.
+
+The AI model runs locally and does not automatically
+modify network infrastructure.
+
+## Live Monitoring Dashboard
+
+Developed a web application that combines network traffic,
+machine learning findings, and AI security reports.
+
+### Features
+
+1. Automatic AWS log collection every 60 seconds.
+2. Dashboard refresh every 10 seconds.
+3. Accepted and rejected traffic statistics.
+4. Frequently rejected destination ports.
+5. Possible port probing detection.
+6. Machine learning anomaly detection.
+7. AI generated security reports.
+
+## Home Network Monitoring
+
+Expanded Cloud5hield to include local network device discovery.
+
+### Features
+
+1. Automatic device discovery.
+2. IP and MAC address identification.
+3. Custom device names.
+4. Recognized and unrecognized device classification.
+5. Device activity history.
+6. IP address change detection.
+
+The initial prototype discovered six devices on an
+authorized home network.
+
+Device recognition does not automatically block devices
+or determine whether they are malicious.
 
 ## Security Testing Results
 
 | Test | Result |
-|---|---|
-| Public web server accessibility | Passed |
-| Web-to-application connectivity on TCP 8080 | Passed |
-| Web-to-application connectivity blocked on TCP 80 | Passed |
-| External SSH connectivity blocked | Passed |
-| Private subnet outbound internet connectivity | Passed |
-| NGINX reverse proxy to private application | Passed |
+| --- | --- |
+| Authorized public web access | Passed |
+| Application connectivity on TCP 8080 | Passed |
+| Application connectivity blocked on TCP 80 | Passed |
+| External SSH access blocked | Passed |
+| Private subnet outbound connectivity | Passed |
+| NGINX reverse proxy | Passed |
 | VPC Flow Logs collection | Passed |
 | CloudWatch alarm detection | Passed |
-| Controlled SNS email notification test | Passed |
-
-## Network Monitoring
-
-Created a CloudWatch dashboard containing four visualizations:
-
-1. Accepted vs rejected traffic
-2. Most targeted TCP ports
-3. Top rejected source IP addresses
-4. Rejected traffic over time
-
-A sample monitoring query recorded 493 accepted and 115 rejected
-flow records. Rejected records indicate blocked traffic, not
-necessarily confirmed cyberattacks.
-
-An alarm was configured to notify administrators through Amazon
-SNS when the rejected traffic threshold was reached.
+| SNS email notification | Passed |
+| Controlled port probing detection | Passed |
+| Automated detection tests | 3 of 3 passed |
+| Live dashboard updates | Passed |
+| AI report generation | Passed |
 
 ## Infrastructure as Code
 
@@ -116,16 +199,16 @@ Created a reusable Terraform configuration for the network,
 security groups, EC2 servers, applications, logging,
 dashboard, and notification system.
 
-Terraform validation and planning completed successfully.
-
 | Terraform Plan | Resources |
-|---|---:|
+| --- | ---: |
 | To add | 32 |
 | To change | 0 |
 | To destroy | 0 |
 
-The Terraform configuration was not separately deployed to
-avoid unnecessary AWS resource duplication and costs.
+Terraform validation and planning completed successfully.
+
+The Terraform configuration was not separately deployed
+to avoid unnecessary resource duplication and costs.
 
 The Terraform implementation uses a metric filter and metric
 alarm as an alternative to the original scheduled log alarm.
@@ -141,6 +224,16 @@ View the [Terraform configuration](terraform/).
 5. [Server Deployment](documentation/05-server-deployment.md)
 6. [Traffic Monitoring](documentation/06-traffic-monitoring.md)
 7. [Security Alerts](documentation/07-security-alerts.md)
+8. [Python Traffic Analyzer](documentation/08-python-analyzer.md)
+9. [Machine Learning](documentation/09-machine-learning.md)
+10. [AI Integration](documentation/10-ai-integration.md)
+11. [Live Monitoring Dashboard](documentation/11-live-dashboard.md)
+12. [Security Testing](documentation/12-security-testing.md)
+13. [Home Network Monitoring](documentation/13-home-network-monitoring.md)
+
+## Source Code and Installation
+
+View the [Python source code and setup guide](ai/).
 
 ## Project Screenshots
 
@@ -148,7 +241,7 @@ View the [Terraform configuration](terraform/).
 
 ![Private Application](Screenshots/Screenshot%202026-12-17%20044245.png)
 
-### Network Monitoring Dashboard
+### CloudWatch Monitoring Dashboard
 
 ![CloudWatch Dashboard](Screenshots/cloudwatchdashboard01.webp.png)
 
@@ -160,15 +253,27 @@ View the [Terraform configuration](terraform/).
 
 ## Limitations
 
-Cloud5hield is an educational lab, not a production environment.
-It uses a single Availability Zone, HTTP rather than HTTPS,
-a demonstration Python application, and a test alert threshold.
+Cloud5hield is an educational lab and not a production
+security platform. The AWS environment uses a single
+Availability Zone and HTTP rather than HTTPS.
 
-Future improvements include HTTPS, multi-AZ infrastructure,
-more restrictive outbound access, and refined security alerts.
+The NAT gateway was removed after testing to reduce costs.
+
+Machine learning findings and AI reports require human
+review. Local network discovery cannot detect every
+connected device or inspect external router firewall logs.
+
+## Future Improvements
+
+1. Unified cloud and home network dashboard.
+2. HTTPS implementation.
+3. Infrastructure across multiple Availability Zones.
+4. Historical security event database.
+5. External threat intelligence integration.
+6. Improved automated security notifications.
 
 ## Author
 
-Thomas Rendon
+**Thomas Rendon**
 
-Computer Science Student | IT and Network Engineering
+Computer Science Student | Information Technology
