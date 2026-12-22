@@ -19,12 +19,12 @@ flowchart TD
         IGW[Internet Gateway]
 
         subgraph Public["Public Subnet | 10.0.1.0/24"]
-            Web[EC2 Web Server | NGINX]
+            Web["EC2 Web Server | NGINX"]
             NAT[Optional NAT Gateway]
         end
 
         subgraph Private["Private Subnet | 10.0.2.0/24"]
-            App[EC2 Application Server | Python]
+            App["EC2 Application Server | Python"]
         end
 
         IGW --> Web
