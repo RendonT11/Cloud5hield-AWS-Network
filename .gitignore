@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Private network data
+*.local.json
+
+# Credentials
+.env
+.env.*
+.aws/
+*.pem
+*.key
+
+# Backups
+*.bak
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
