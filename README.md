@@ -132,6 +132,8 @@ destination ports, and traffic sources.
 
 ## Local AI Security Analyst
 
+![AI Security Analyst](Screenshots/ai_security_analyst.png)
+
 Integrated Qwen3 8B through Ollama to interpret network
 findings and generate readable security reports.
 
@@ -142,6 +144,8 @@ The AI model runs locally and does not automatically
 modify network infrastructure.
 
 ## Live Monitoring Dashboard
+
+![Cloud5hield Live Dashboard](Screenshots/live_dashboard.png)
 
 Developed a web application that combines network traffic,
 machine learning findings, and AI security reports.
